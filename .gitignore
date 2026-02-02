@@ -1,0 +1,17 @@
+# Cache files
+cache/*.json
+
+# Configuration with credentials (keep config.php.example)
+config.php
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+.claude

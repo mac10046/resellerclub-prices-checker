@@ -1,0 +1,259 @@
+/**
+ * ResellerClub Price Checker & Profit Monitor
+ *
+ * Copyright (c) 2025 Softlancer Solutions
+ * Website: https://softlancersolutions.com
+ *
+ * This software requires attribution. See LICENSE file for details.
+ * "Your Business Tech Partner"
+ */
+
+/* Filter card sticky positioning */
+.filter-card {
+    position: sticky;
+    top: 56px;
+    z-index: 100;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Category cards */
+.category-card {
+    transition: opacity 0.3s ease;
+}
+
+.category-card.d-none {
+    display: none !important;
+}
+
+/* Collapse button styling */
+.collapse-btn {
+    color: inherit;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.collapse-btn:hover {
+    color: #0d6efd;
+}
+
+.collapse-btn:focus {
+    box-shadow: none;
+}
+
+/* Collapse icon rotation */
+.collapse-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    margin-right: 0.5rem;
+}
+
+.collapse-icon.rotated {
+    transform: rotate(-90deg);
+}
+
+/* Table styles */
+.price-table {
+    font-size: 0.9rem;
+}
+
+.price-table th {
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* Sortable column headers */
+.sortable {
+    cursor: pointer;
+    position: relative;
+}
+
+.sortable:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sortable i {
+    font-size: 0.7rem;
+    opacity: 0.5;
+    margin-left: 0.25rem;
+}
+
+.sortable.sort-asc i::before {
+    content: "\F128"; /* bi-arrow-up */
+}
+
+.sortable.sort-desc i::before {
+    content: "\F127"; /* bi-arrow-down */
+}
+
+.sortable.sort-asc i,
+.sortable.sort-desc i {
+    opacity: 1;
+}
+
+/* Low margin row highlighting */
+.table-danger.low-margin {
+    animation: pulse-warning 2s ease-in-out;
+}
+
+@keyframes pulse-warning {
+    0%, 100% {
+        background-color: rgba(220, 53, 69, 0.15);
+    }
+    50% {
+        background-color: rgba(220, 53, 69, 0.3);
+    }
+}
+
+/* Margin badge styles */
+.margin-badge {
+    font-size: 0.8rem;
+    min-width: 60px;
+    display: inline-block;
+}
+
+/* Hidden rows */
+tr.d-none {
+    display: none !important;
+}
+
+/* Product name column */
+.product-name {
+    font-weight: 500;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Price columns */
+.reseller-price,
+.customer-price,
+.promo-price {
+    font-family: 'Courier New', monospace;
+    font-weight: 500;
+}
+
+/* Promo price highlight */
+.promo-price .text-success {
+    font-weight: 600;
+}
+
+/* Category stats */
+.category-stats {
+    font-size: 0.85rem;
+}
+
+/* Loading indicator */
+#loadingIndicator {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Stats display */
+#statsDisplay {
+    font-size: 0.85rem;
+}
+
+/* Refresh button animation */
+#refreshBtn.refreshing i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .filter-card {
+        position: relative;
+        top: 0;
+    }
+
+    .price-table {
+        font-size: 0.8rem;
+    }
+
+    .product-name {
+        max-width: 150px;
+    }
+
+    .margin-badge {
+        min-width: 50px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .filter-card,
+    .navbar,
+    #refreshBtn {
+        display: none !important;
+    }
+
+    .category-collapse {
+        display: block !important;
+        height: auto !important;
+    }
+
+    .category-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+/* Dark mode support (follows system preference) */
+@media (prefers-color-scheme: dark) {
+    .filter-card {
+        background: #212529;
+    }
+
+    .table-danger.low-margin {
+        background-color: rgba(220, 53, 69, 0.25) !important;
+    }
+}
+
+/* Tooltip styling for last updated */
+#lastUpdated {
+    cursor: help;
+}
+
+/* Table hover effect enhancement */
+.price-table tbody tr:hover:not(.table-danger) {
+    background-color: rgba(13, 110, 253, 0.075);
+}
+
+/* Badge count styling */
+.product-count {
+    font-size: 0.75rem;
+    vertical-align: middle;
+}
+
+/* Form input focus */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Button group full width on mobile */
+@media (max-width: 576px) {
+    .btn-group.w-100 {
+        flex-direction: column;
+    }
+
+    .btn-group.w-100 .btn {
+        border-radius: 0.375rem;
+        margin-bottom: 0.25rem;
+    }
+}
